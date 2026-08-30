@@ -1,0 +1,223 @@
+/* =========================================================
+   Magyarország Vízállás Monitor - Egyedi Stílusok
+   ========================================================= */
+
+/* Egyedi letisztult görgetősáv */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(51, 65, 85, 0.8);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(14, 165, 233, 0.8);
+}
+
+/* Leaflet térkép konténer testreszabás */
+#map {
+  background: #0b1120;
+  z-index: 10;
+}
+
+/* Leaflet vezérlők letisztult stílusa */
+.leaflet-bar {
+  border: 1px solid rgba(51, 65, 85, 0.8) !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+.leaflet-bar a {
+  background-color: rgba(15, 23, 42, 0.9) !important;
+  color: #94a3b8 !important;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.8) !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  transition: all 0.15s ease;
+}
+.leaflet-bar a:hover {
+  background-color: #1e293b !important;
+  color: #38bdf8 !important;
+}
+
+/* Letisztult Leaflet Tooltip */
+.custom-leaflet-tooltip {
+  background: rgba(15, 23, 42, 0.92) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(56, 189, 248, 0.3) !important;
+  color: #f8fafc !important;
+  border-radius: 10px !important;
+  padding: 6px 10px !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important;
+}
+.custom-leaflet-tooltip::before {
+  border-top-color: rgba(15, 23, 42, 0.92) !important;
+}
+
+/* Egyedi Térkép Markerek */
+.hydro-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+
+.hydro-marker:hover {
+  transform: scale(1.25);
+  z-index: 1000 !important;
+}
+
+.hydro-marker-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  position: relative;
+}
+
+.hydro-marker.selected .hydro-marker-dot {
+  transform: scale(1.3);
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.4);
+}
+
+/* Tó marker egyedi ikon */
+.hydro-marker-lake {
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Állapot alapú pulzálás */
+.pulse-critical {
+  animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.pulse-flood {
+  animation: pulse-purple 2s infinite;
+}
+
+@keyframes pulse-purple {
+  0% {
+    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.8);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(168, 85, 247, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0);
+  }
+}
+
+/* Forgás animáció a frissítés gombhoz */
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Kártyák hover állapota */
+.lake-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Magyarország határ és környékbeli finom fókusz maszk */
+.hungary-outside-mask {
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.hungary-border-outline {
+  pointer-events: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* Finom, szinte észrevehetetlen térképi peremhatás */
+.map-vignette-overlay {
+  display: none;
+}
+
+/* Vízrajzi réteg interakciók és stílusok */
+.water-polygon {
+  cursor: pointer;
+  transition: fill-opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+.river-polyline {
+  cursor: pointer;
+  transition: stroke-width 0.2s ease, opacity 0.2s ease, stroke 0.2s ease;
+}
+
+.water-polygon:hover {
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.5));
+}
+
+.river-polyline:hover {
+  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.7));
+}
+
+/* Basemap switcher gombok aktív állapota */
+.basemap-btn.active {
+  background-color: #0284c7 !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Kijelölt tó és folyó kiemelkedő fényhatása */
+.water-polygon.active-water,
+.river-polyline.active-water {
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.95)) !important;
+}
+
+/* Folyómeder keresztmetszet dinamikus átmenetek és stílusok */
+#meder-water-poly,
+#meder-water-surface,
+#meder-deficit-poly,
+#meder-normal-line,
+#meder-current-tag,
+#meder-normal-tag,
+#meder-diff-arrow-group,
+#river-meder-water-poly,
+#river-meder-water-surface,
+#river-meder-deficit-poly,
+#river-meder-normal-line,
+#river-meder-current-tag,
+#river-meder-normal-tag,
+#river-meder-diff-arrow-group {
+  transition: all 0.65s cubic-bezier(0.34, 1.25, 0.64, 1);
+}
+
+#meder-svg, #river-meder-svg {
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+}
